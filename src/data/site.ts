@@ -78,6 +78,8 @@ export type Project = {
   links: { github?: string; live?: string; npm?: string; article?: string };
   featured?: boolean;
   role?: string;
+  /** Silent release video shown under the intro. */
+  video?: { src: string; poster: string };
   features?: string[];
   technologies?: { name: string; description?: string; url?: string }[];
   buildSteps?: { title: string; code?: string }[];
@@ -265,7 +267,8 @@ export const projects: Project[] = [
     tags: ["JavaScript", "Algorithms", "HTML/CSS", "Nginx"],
     year: "2027",
     categories: ["frontend"],
-    links: { live: "https://learnsudoku.giovaniohira.com" },
+    links: { live: "https://learnsudoku.giovaniohira.com", github: "https://github.com/giovaniohira/sudoku-coach" },
+    video: { src: "/projects/sudoku-coach.mp4", poster: "/projects/sudoku-coach-poster.jpg" },
     role: "Solo developer",
     longDescription:
       "Most sudoku apps give you the answer when you get stuck. This one runs a solver that works the way a person does, so every hint comes with the strategy behind it, drawn on the board.",

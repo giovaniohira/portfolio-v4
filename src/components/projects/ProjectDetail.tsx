@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { type Project } from "@/data/site";
@@ -68,6 +68,32 @@ function CopyButton({ value }: { value: string }) {
     >
       {copied ? "Copied" : "Copy"}
     </button>
+  );
+}
+
+// Plays by itself, except for people who prefer reduced motion.
+function ProjectVideo({ title, src, poster }: { title: string; src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      ref.current?.play().catch(() => {});
+    }
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      aria-label={`${title} release video`}
+      className="mt-10 aspect-video w-full rounded-2xl border border-border bg-bg-800"
+      controls
+      muted
+      loop
+      playsInline
+      preload="metadata"
+    />
   );
 }
 
@@ -225,6 +251,8 @@ export function ProjectDetail({ project, prev, next }: ProjectDetailProps) {
             )}
           </div>
         </header>
+
+        {project.video && <ProjectVideo title={project.title} {...project.video} />}
 
         {/* Body + TOC */}
         {(hasBody || prev || next) && (
