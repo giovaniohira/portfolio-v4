@@ -257,6 +257,33 @@ export const projects: Project[] = [
     links: { github: "https://github.com/giovaniohira/algo-client" },
   },
   {
+    id: "sudoku-coach",
+    title: "Sudoku Coach",
+    description:
+      "Sudoku that teaches you to solve it. Ask for a hint and it lights up the 3×3 box, or shows the exact square and explains the strategy step by step. Six difficulty levels and 17 worked strategy guides.",
+    image: "/projects/sudoku-coach-cover.png",
+    tags: ["JavaScript", "Algorithms", "HTML/CSS", "Nginx"],
+    year: "2027",
+    categories: ["frontend"],
+    links: { live: "https://learnsudoku.giovaniohira.com" },
+    role: "Solo developer",
+    longDescription:
+      "Most sudoku apps give you the answer when you get stuck. This one runs a solver that works the way a person does, so every hint comes with the strategy behind it, drawn on the board.",
+    features: [
+      "Square hint: lights up the 3×3 box that holds the next number.",
+      "Precise hint: shows the exact square and explains the strategy, walking through any notes that have to be crossed off first.",
+      "17 strategy guides, from the last empty square to X-wing and alternating chains, each with a position to practise from.",
+      "360 base puzzles with a single solution, graded by the strategies they need and reshuffled each time they are dealt.",
+      "One-hand keyboard controls, with QWE, ASD and ZXC as the numbers 1 to 9.",
+      "A test script follows every hint to the end of every puzzle and checks that no step removes a right answer.",
+    ],
+    technologies: [
+      { name: "JavaScript", description: "Solver, puzzle generator, and interface, with no framework or build step.", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+      { name: "Web Animations API", description: "Board transitions, turned off for people who prefer reduced motion.", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API" },
+      { name: "Nginx", description: "Serves the static site from a VPS.", url: "https://nginx.org/" },
+    ],
+  },
+  {
     id: "dsa-coach",
     title: "DSA Coach",
     description:
