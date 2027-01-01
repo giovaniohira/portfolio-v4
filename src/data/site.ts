@@ -11,6 +11,7 @@ export const site = {
   description:
     "I work across backend and frontend, building APIs and React interfaces backed by automated tests. I use AI to speed up development, and every change is reviewed before it reaches production.",
   location: "Curitiba, Brazil",
+  yearsOfExperience: "2+ years",
   email: "giovaniohira@gmail.com",
   available: true,
   social: {

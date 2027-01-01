@@ -1,14 +1,27 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { marqueeItems, site } from "@/data/site";
+import { experiences, marqueeItems, site } from "@/data/site";
 import { MarqueeBand } from "./Marquee";
+import { OutlineButton } from "./OutlineButton";
 
 const socials = [
   { label: "LinkedIn", href: site.social.linkedin, external: true },
   { label: "GitHub", href: site.social.github, external: true },
   { label: "Medium", href: site.social.medium, external: true },
   { label: "Gmail", href: `mailto:${site.email}`, external: false },
+];
+
+const [currentJob, ...previousJobs] = experiences;
+
+const facts = [
+  { label: "Experience", value: site.yearsOfExperience, detail: site.location },
+  {
+    label: "Currently",
+    value: currentJob.company,
+    detail: `${currentJob.role}, ${currentJob.period}`,
+  },
+  { label: "Previously", value: previousJobs.map((job) => job.company).join(", ") },
 ];
 
 function ExternalArrow() {
@@ -35,7 +48,7 @@ export function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-8 font-satoshi text-base text-primary md:text-lg"
         >
-          Hi! I&apos;m {site.name.split(" ")[0]},
+          Hi! I&apos;m {site.name},
         </motion.p>
 
         <motion.h1
@@ -57,8 +70,30 @@ export function Hero() {
         >
           <div className="hidden h-px shrink-0 bg-bg-600 md:block md:w-1/2 lg:w-3/5" />
           <p className="w-full text-pretty font-satoshi text-base leading-relaxed text-secondary">
-            {site.description}
+            {site.tagline} {site.description}
           </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-10 flex flex-col gap-8 border-t border-bg-600 pt-6 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <dl className="grid flex-1 gap-6 sm:grid-cols-3">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="font-satoshi text-sm text-secondary">{fact.label}</dt>
+                <dd className="mt-1 font-clash text-xl font-medium text-primary">{fact.value}</dd>
+                {fact.detail && (
+                  <dd className="mt-1 font-satoshi text-sm text-secondary">{fact.detail}</dd>
+                )}
+              </div>
+            ))}
+          </dl>
+          <OutlineButton href="#experience" className="shrink-0">
+            See experience
+          </OutlineButton>
         </motion.div>
 
         <motion.ul
